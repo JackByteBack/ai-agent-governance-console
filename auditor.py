@@ -3,7 +3,12 @@ import os
 from datetime import datetime, timezone
 
 from opensearchpy import OpenSearch, RequestsHttpConnection
-from requests_aws4auth import AWS4Auth
+
+try:
+    from requests_aws4auth import AWS4Auth
+except ImportError:
+    AWS4Auth = None
+
 import boto3
 
 
@@ -23,6 +28,9 @@ class AuditLogger:
                 use_ssl=False,
                 verify_certs=False,
             )
+
+        if AWS4Auth is None:
+            raise ImportError("requests-aws4auth required for AWS OpenSearch")
 
         session = boto3.Session()
         credentials = session.get_credentials().get_frozen_credentials()

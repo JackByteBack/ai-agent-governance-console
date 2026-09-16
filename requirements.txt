@@ -4,3 +4,4 @@ strands-agents-tools
 cedar-python
 opensearch-py
 python-dotenv
+requests-aws4auth
