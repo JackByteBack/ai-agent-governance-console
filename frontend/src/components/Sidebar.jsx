@@ -1,0 +1,5 @@
+import { ShieldCheck, LayoutDashboard, TerminalSquare, ScrollText, FlaskConical } from 'lucide-react';
+const tabs = [['dashboard', 'Dashboard', LayoutDashboard], ['command', 'Command Center', TerminalSquare], ['audit', 'Audit Log', ScrollText], ['policy', 'Policy Simulator', FlaskConical]];
+export default function Sidebar({ activeTab, setActiveTab }) {
+  return <aside className="sidebar"><div className="brand"><ShieldCheck size={28} /><div>AI Governance<small>PERMISSION & AUDIT LAYER</small></div></div><p className="nav-label">WORKSPACE</p><nav aria-label="Main navigation">{tabs.map(([id, label, Icon]) => <button key={id} aria-current={activeTab === id ? 'page' : undefined} className={activeTab === id ? 'nav-item active' : 'nav-item'} onClick={() => setActiveTab(id)}><Icon size={18} />{label}</button>)}</nav><div className="sidebar-footer"><strong>Trust, with a record.</strong><p>Separate what an agent proposes from what it is permitted to do.</p><small>STRANDS / CEDAR / OPENSEARCH</small></div></aside>;
+}
